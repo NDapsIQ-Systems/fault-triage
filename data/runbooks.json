@@ -1,0 +1,14 @@
+[
+  {"category": "payment_timeout", "keywords": ["payment gateway", "timed out", "pay-504", "authorization pending", "charge"],
+   "steps": ["Check the payment provider status page.", "Look up the charge by order id; do not retry until you know it did not go through.", "If the charge exists, mark the order paid; if not, ask the customer to retry."]},
+  {"category": "inventory_mismatch", "keywords": ["insufficient stock", "inv-409", "reserved quantity", "stock level", "oversold"],
+   "steps": ["Compare the stock level in the warehouse system with the order system.", "Release stale reservations older than the hold time.", "If stock is truly short, offer the customer a backorder or refund."]},
+  {"category": "downstream_api_timeout", "keywords": ["connection timeout", "upstream", "503", "circuit breaker open", "carrier api"],
+   "steps": ["Check the health of the upstream service.", "Confirm the circuit breaker closes again once it recovers.", "Replay the queued requests after recovery, in their original order."]},
+  {"category": "schema_validation", "keywords": ["validation failed", "schema", "missing field", "val-422", "unexpected type"],
+   "steps": ["Find the first message that failed validation and read the field name.", "Compare it with the contract version the sender uses.", "Ask the sender to fix and resend; do not edit messages by hand."]},
+  {"category": "duplicate_order", "keywords": ["duplicate", "already exists", "dup-409", "idempotency", "same order id"],
+   "steps": ["Confirm the two orders are really the same request.", "Keep the first; cancel the second before it ships.", "Check why the client retried without an idempotency key."]},
+  {"category": "auth_expired", "keywords": ["token expired", "401", "unauthorized", "auth-401", "invalid credentials"],
+   "steps": ["Check when the service credential was last rotated.", "Renew the token through the normal secrets process.", "Confirm the next call succeeds before closing the fault."]}
+]
