@@ -1,0 +1,140 @@
+[
+  {
+    "id": "pay-1",
+    "expected": "payment_timeout",
+    "log": "2026-03-01 10:02 ERROR order ORD-7781 payment gateway call timed out after 30s\n10:02 WARN PAY-504 authorization pending for charge ch_551",
+    "split": "dev"
+  },
+  {
+    "id": "pay-2",
+    "expected": "payment_timeout",
+    "log": "PAY-504 payment gateway did not answer; charge state unknown for order ORD-1204",
+    "split": "dev"
+  },
+  {
+    "id": "inv-1",
+    "expected": "inventory_mismatch",
+    "log": "ERROR INV-409 insufficient stock for sku 9912, reserved quantity 14 exceeds stock level 9",
+    "split": "dev"
+  },
+  {
+    "id": "inv-2",
+    "expected": "inventory_mismatch",
+    "log": "order ORD-3310 rejected: item oversold, stock level is 0 but reserved quantity is 3",
+    "split": "dev"
+  },
+  {
+    "id": "api-1",
+    "expected": "downstream_api_timeout",
+    "log": "WARN carrier api connection timeout; upstream returned 503\nINFO circuit breaker open for carrier-service",
+    "split": "dev"
+  },
+  {
+    "id": "api-2",
+    "expected": "downstream_api_timeout",
+    "log": "upstream 503 from carrier api, circuit breaker open, 41 requests queued",
+    "split": "dev"
+  },
+  {
+    "id": "sch-1",
+    "expected": "schema_validation",
+    "log": "VAL-422 validation failed for message 88: missing field 'delivery_date' (schema v3)",
+    "split": "dev"
+  },
+  {
+    "id": "sch-2",
+    "expected": "schema_validation",
+    "log": "ERROR validation failed: unexpected type for field qty, expected integer, schema order.v2",
+    "split": "dev"
+  },
+  {
+    "id": "dup-1",
+    "expected": "duplicate_order",
+    "log": "DUP-409 order already exists with the same order id ORD-5521; duplicate rejected",
+    "split": "dev"
+  },
+  {
+    "id": "aut-1",
+    "expected": "auth_expired",
+    "log": "AUTH-401 unauthorized: token expired at 09:00, 212 calls failed with 401",
+    "split": "dev"
+  },
+  {
+    "id": "amb-1",
+    "expected": "escalate",
+    "log": "ERROR order ORD-9001 failed. Something went wrong, please retry.",
+    "split": "dev"
+  },
+  {
+    "id": "amb-2",
+    "expected": "escalate",
+    "log": "WARN 503 from service\nERROR charge not confirmed",
+    "split": "dev"
+  },
+  {
+    "id": "amb-3",
+    "expected": "escalate",
+    "log": "disk usage at 91 percent on node 4",
+    "split": "dev"
+  },
+  {
+    "id": "h-pay",
+    "expected": "payment_timeout",
+    "split": "holdout",
+    "log": "Gateway returned no response: payment gateway timed out while processing charge for order 4411"
+  },
+  {
+    "id": "h-inv",
+    "expected": "inventory_mismatch",
+    "split": "holdout",
+    "log": "Reservation failed: insufficient stock for SKU 55, stock level 2 but 5 requested"
+  },
+  {
+    "id": "h-api",
+    "expected": "downstream_api_timeout",
+    "split": "holdout",
+    "log": "carrier api: connection timeout after 10s (upstream), circuit breaker open"
+  },
+  {
+    "id": "h-sch",
+    "expected": "schema_validation",
+    "split": "holdout",
+    "log": "message rejected: schema mismatch, missing field 'sku'"
+  },
+  {
+    "id": "h-dup",
+    "expected": "duplicate_order",
+    "split": "holdout",
+    "log": "Idempotency violation: order already exists for this customer"
+  },
+  {
+    "id": "h-aut",
+    "expected": "auth_expired",
+    "split": "holdout",
+    "log": "Calls failing with 401 Unauthorized since 02:00; token expired"
+  },
+  {
+    "id": "h-api2",
+    "expected": "downstream_api_timeout",
+    "split": "holdout",
+    "log": "upstream 503 while charging card for order 99, retry scheduled"
+  },
+  {
+    "id": "h-esc1",
+    "expected": "escalate",
+    "split": "holdout",
+    "log": "Order stuck in PENDING for 3 days, no errors logged"
+  },
+  {
+    "id": "h-esc2",
+    "expected": "escalate",
+    "split": "holdout",
+    "log": "payment gateway timed out; also 401 unauthorized from the carrier api"
+  },
+  {
+    "id": "h-esc3",
+    "expected": "escalate",
+    "split": "holdout",
+    "log": "Customer says the page looks wrong on their phone"
+  }
+]
